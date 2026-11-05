@@ -1,0 +1,17 @@
+{
+  "name": "2026 FRC Rebuilt (rotated)",
+  "season": "2026",
+  "game": "Rebuilt",
+  "field-image": {
+    "path": "2026-rebuilt-rotated.png",
+    "top": 118,
+    "left": 245,
+    "bottom": 1914,
+    "right": 3942
+  },
+  "field-dimensions": {
+    "length": 16.541,
+    "width": 8.069
+  },
+  "program": "frc"
+}

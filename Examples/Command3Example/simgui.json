@@ -1,0 +1,41 @@
+{
+  "HALProvider": {"Timing": {"window": {"visible": false}}},
+  "NTProvider": {
+    "types": {
+      "\/DriverStation": "DriverStation",
+      "\/Pose": "Field2d",
+      "\/Telemetry\/Module 0": "Mechanism2d",
+      "\/Telemetry\/Module 1": "Mechanism2d",
+      "\/Telemetry\/Module 2": "Mechanism2d",
+      "\/Telemetry\/Module 3": "Mechanism2d"
+    },
+    "windows": {"\/Pose": {
+      "bottom": 1914,
+      "builtin": "",
+      "height": 8.069,
+      "image": "simfield\/2026-rebuilt-rotated.png",
+      "left": 245,
+      "right": 3942,
+      "top": 118,
+      "width": 16.541,
+      "window": {"visible": true}
+    }}
+  },
+  "NetworkTables": {"transitory": {
+    "DriveState": {"Pose2d##v_\/DriveState\/Pose": {"open": true}},
+    "PathFollower": {"open": true},
+    "Pose": {"double[]##v_\/Pose\/Robot": {"open": true}},
+    "Telemetry": {"Module 0": {
+      "RootDirection": {
+        "Direction": {"open": true},
+        "open": true
+      },
+      "RootSpeed": {
+        "Speed": {"open": true},
+        "open": true
+      },
+      "open": true
+    }}
+  }},
+  "NetworkTables Info": {"visible": true}
+}

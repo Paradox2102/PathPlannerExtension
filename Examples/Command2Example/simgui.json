@@ -1,0 +1,29 @@
+{
+  "HALProvider": {"Timing": {"window": {"visible": false}}},
+  "NTProvider": {
+    "types": {
+      "\/DriverStation": "DriverStation",
+      "\/Pose": "Field2d",
+      "\/Telemetry\/Module 0": "Mechanism2d",
+      "\/Telemetry\/Module 1": "Mechanism2d",
+      "\/Telemetry\/Module 2": "Mechanism2d",
+      "\/Telemetry\/Module 3": "Mechanism2d"
+    },
+    "windows": {"\/Pose": {
+      "bottom": 1917,
+      "builtin": "2026 FRC Rebuilt Welded",
+      "height": 8.069,
+      "left": 254,
+      "right": 3951,
+      "top": 121,
+      "width": 16.541,
+      "window": {"visible": true}
+    }}
+  },
+  "NetworkTables": {"transitory": {
+    "DriveState": {"Pose2d##v_\/DriveState\/Pose": {"open": true}},
+    "PathFollower": {"open": true},
+    "Pose": {"double[]##v_\/Pose\/Robot": {"open": true}}
+  }},
+  "NetworkTables Info": {"visible": true}
+}
