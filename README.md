@@ -17,14 +17,14 @@ where it is along it, not by the clock.
 ## What's in this repository
 
 ```
-build.gradle, settings.gradle, gradlew   build the library jars (see "Or use the jars")
+build.gradle, settings.gradle, gradlew   build the library jars and the vendordep
 core/      the library: framework-free part (always needed)
 cmd3/      the library: command3 part
 cmd2/      the library: command2 part
 Examples/
   Command3Example/   a complete command3 robot project (CTRE swerve, runs in simulation)
   Command2Example/   the same for command2
-docs/      development notes
+docs/      the published vendordep (served at https://paradox2102.github.io/PathPlannerExtension/)
 ```
 
 The examples are the quickest way to see it working: open one, run it in simulation, and pick an
@@ -37,13 +37,36 @@ replace for your own robot.
 - PathPlannerLib 2027.0.0-alpha-4.1 vendordep
 - the command3 or command2 vendordep, matching the part of the library you use
 
+While WPILib 2027 is in alpha, each release of this library is built against the specific WPILib
+and PathPlannerLib versions listed above; other alphas may not work with it.
+
 ## Using it in your robot project
 
 A robot project uses `core` plus one of `cmd2` / `cmd3` (never both: WPILib doesn't allow both
-command vendordeps in one project). There is no jar yet: the robot project compiles the library's
-source along with its own. Put this repository (or a copy of its `core`, `cmd2` and `cmd3`
-folders) next to your robot project, and add the source folders to the project's
-`build.gradle`:
+command vendordeps in one project).
+
+### Install the vendordep (recommended)
+
+In WPILib VS Code, open **WPILib: Manage Vendor Libraries** and:
+
+1. install **Commands v3** (or Commands v2 for a command2 project) from WPILib's built-in list;
+2. install PathPlannerLib;
+3. choose **Install new library (online)** and enter the URL for your command framework:
+
+```
+https://paradox2102.github.io/PathPlannerExtension/PathPlannerExt-cmd3.json
+https://paradox2102.github.io/PathPlannerExtension/PathPlannerExt-cmd2.json
+```
+
+The vendordep adds `core` and the `cmd3` (or `cmd2`) jar, with their source for the IDE. It
+doesn't install PathPlannerLib or the command framework itself: the build stops with a message if
+either is missing. VS Code's vendordep update check reports new releases.
+
+### Or compile it from source
+
+The robot project can instead compile the library's source along with its own. Put this
+repository (or a copy of its `core`, `cmd2` and `cmd3` folders) next to your robot project, and
+add the source folders to the project's `build.gradle`:
 
 ```groovy
 def PATHPLANNEREXT = '../PathPlannerExtension'   // where you put the library, relative to this project
@@ -56,7 +79,7 @@ sourceSets.main.java.srcDirs += [
 The examples do exactly this, with `PATHPLANNEREXT = '../..'` because they live inside the
 repository.
 
-### Or use the jars
+### Or build the jars yourself
 
 The library can also be built as three jars, one per part, each with its source inside (so
 IDEs show the source without extra setup). From the repository's root folder:
@@ -87,6 +110,22 @@ dependencies {
 The jars contain only this library: WPILib, PathPlannerLib and the command framework come from
 the robot project's own WPILib install and vendordeps. The versions the library is built
 against are set at the top of the root `build.gradle`.
+
+### Publishing a release
+
+For maintainers. Set a new `libraryVersion` at the top of `build.gradle` (a published version is
+never changed: teams that already have it would not download it again), then from the root
+folder:
+
+```
+gradlew clean publish
+xcopy build\site docs\ /E /I /Y
+```
+
+and commit `docs` (keep the older versions in it: teams on older releases still download them).
+`gradlew publish` writes the maven repository and both vendordep files to `build/site/`, and
+vendordep files that use `build/site/repo` directly, for testing a release before it is online,
+to `build/vendordep-local/`.
 
 ## Connecting your drivetrain
 
