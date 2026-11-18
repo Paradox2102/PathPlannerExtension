@@ -1,0 +1,4 @@
+// Builds the pathplannerext library jars (core, cmd2, cmd3). The robot projects in Examples/ are
+// separate builds with their own settings.gradle; they are not part of this one.
+rootProject.name = 'pathplannerext'
+include 'core', 'cmd2', 'cmd3'

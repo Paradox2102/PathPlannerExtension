@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# The published vendordep (served by GitHub Pages): keep byte-for-byte, so the files match
+# the checksum files published next to them.
+docs/** -text

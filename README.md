@@ -17,6 +17,7 @@ where it is along it, not by the clock.
 ## What's in this repository
 
 ```
+build.gradle, settings.gradle, gradlew   build the library jars (see "Or use the jars")
 core/      the library: framework-free part (always needed)
 cmd3/      the library: command3 part
 cmd2/      the library: command2 part
@@ -54,6 +55,38 @@ sourceSets.main.java.srcDirs += [
 
 The examples do exactly this, with `PATHPLANNEREXT = '../..'` because they live inside the
 repository.
+
+### Or use the jars
+
+The library can also be built as three jars, one per part, each with its source inside (so
+IDEs show the source without extra setup). From the repository's root folder:
+
+```
+gradlew jar
+```
+
+This needs a Java 25 JDK (the one installed with WPILib works) and the WPILib 2027 install on
+the computer: WPILib's jars come from its local maven folder, PathPlannerLib's from its online
+repository (cached after the first build). The jars are written to:
+
+```
+core/build/libs/pathplannerext-core-<version>.jar
+cmd2/build/libs/pathplannerext-cmd2-<version>.jar
+cmd3/build/libs/pathplannerext-cmd3-<version>.jar
+```
+
+Copy `core` plus `cmd2` or `cmd3` into a `libs` folder in the robot project, and add them to its
+`build.gradle` instead of the source folders:
+
+```groovy
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['pathplannerext-core-*.jar', 'pathplannerext-cmd3-*.jar'])
+}
+```
+
+The jars contain only this library: WPILib, PathPlannerLib and the command framework come from
+the robot project's own WPILib install and vendordeps. The versions the library is built
+against are set at the top of the root `build.gradle`.
 
 ## Connecting your drivetrain
 

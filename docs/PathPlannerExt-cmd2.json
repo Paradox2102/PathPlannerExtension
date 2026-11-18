@@ -1,0 +1,38 @@
+{
+    "fileName": "PathPlannerExt-cmd2.json",
+    "name": "PathPlannerExt-cmd2",
+    "version": "2027.0.1-alpha",
+    "uuid": "650ef5c6-e53a-4f74-96f4-d471dde31d06",
+    "wpilibYear": "2027_alpha7",
+    "mavenUrls": [
+        "https://paradox2102.github.io/PathPlannerExtension/repo"
+    ],
+    "jsonUrl": "https://paradox2102.github.io/PathPlannerExtension/PathPlannerExt-cmd2.json",
+    "requires": [
+        {
+            "uuid": "1b42324f-17c6-4875-8e77-1c312bc8c786",
+            "errorMessage": "PathPlannerExt requires the PathplannerLib vendordep.",
+            "offlineFileName": "PathplannerLibSystemCoreAlpha.json",
+            "onlineUrl": "https://3015rangerrobotics.github.io/pathplannerlib/PathplannerLibSystemCoreAlpha.json"
+        },
+        {
+            "uuid": "111e20f7-815e-48f8-9dd6-e675ce75b266",
+            "errorMessage": "PathPlannerExt-cmd2 requires the Commands v2 vendordep.",
+            "offlineFileName": "CommandsV2.json"
+        }
+    ],
+    "javaDependencies": [
+        {
+            "groupId": "org.team2102",
+            "artifactId": "pathplannerext-core",
+            "version": "2027.0.1-alpha"
+        },
+        {
+            "groupId": "org.team2102",
+            "artifactId": "pathplannerext-cmd2",
+            "version": "2027.0.1-alpha"
+        }
+    ],
+    "jniDependencies": [],
+    "cppDependencies": []
+}

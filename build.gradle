@@ -1,0 +1,228 @@
+import groovy.json.JsonOutput
+import org.gradle.internal.os.OperatingSystem
+
+/*
+ * Builds the library jars:
+ *
+ *     gradlew jar
+ *
+ * produces (each with its source inside, so IDEs show it without extra setup):
+ *     core/build/libs/pathplannerext-core-<version>.jar
+ *     cmd2/build/libs/pathplannerext-cmd2-<version>.jar
+ *     cmd3/build/libs/pathplannerext-cmd3-<version>.jar
+ *
+ * A robot project uses core plus one of cmd2 / cmd3.
+ *
+ * Publishes the library as a vendordep:
+ *
+ *     gradlew clean publish
+ *
+ * writes build/site/, the folder that is served from GitHub Pages:
+ *     build/site/repo/                      the maven repository (jars, source jars, poms)
+ *     build/site/PathPlannerExt-cmd3.json   the vendordep files teams install
+ *     build/site/PathPlannerExt-cmd2.json
+ * and, for testing before anything is online, vendordep files that use build/site/repo directly:
+ *     build/vendordep-local/PathPlannerExt-cmd3.json
+ *     build/vendordep-local/PathPlannerExt-cmd2.json
+ *
+ * Every release needs a new libraryVersion: a jar published under a version that teams already
+ * have is never downloaded again.
+ */
+
+// Versions: change these when upgrading.
+def libraryVersion = '2027.0.1-alpha'
+def wpilibVersion = '2027.0.0-alpha-8'
+def pathplannerlibVersion = '2027.0.0-alpha-4.1'
+// The WPILib install folder whose maven repository holds wpilibVersion (alpha-8 was installed
+// into the 2027_alpha7 folder). Override with -PwpilibMaven=<folder> if yours is elsewhere.
+def wpilibYear = '2027_alpha7'
+
+// Where the vendordep is served from (GitHub Pages of the team's repository).
+def siteUrl = 'https://paradox2102.github.io/PathPlannerExtension'
+File siteDir = file('build/site')
+File localVendordepDir = file('build/vendordep-local')
+
+// The local maven repository installed with WPILib (same rules as a robot project's settings.gradle).
+File wpilibMaven
+if (project.hasProperty('wpilibMaven')) {
+    wpilibMaven = new File(project.property('wpilibMaven').toString())
+} else {
+    File wpilibHome
+    OperatingSystem os = OperatingSystem.current()
+    if (os.isWindows()) {
+        String publicFolder = System.getenv('PUBLIC') ?: 'C:\\Users\\Public'
+        wpilibHome = new File(new File(publicFolder, 'wpilib'), wpilibYear)
+    } else if (os.isLinux()) {
+        String xdgDataHome = System.getenv('XDG_DATA_HOME')
+        if (xdgDataHome == null || xdgDataHome.trim().isEmpty() || !new File(xdgDataHome).isAbsolute()) {
+            xdgDataHome = new File(System.getProperty('user.home'), '.local/share').getPath()
+        }
+        wpilibHome = new File(new File(xdgDataHome, 'wpilib'), wpilibYear)
+    } else {
+        wpilibHome = new File(new File(System.getProperty('user.home'), '.wpilib'), wpilibYear)
+    }
+    wpilibMaven = new File(wpilibHome, 'maven')
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    group = 'org.team2102'
+    version = libraryVersion
+    base {
+        archivesName = "pathplannerext-${project.name}"
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
+        // A separate -sources.jar too: the standard place IDEs look for a maven library's source.
+        withSourcesJar()
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    repositories {
+        maven {
+            name = 'wpilibHome'
+            url = wpilibMaven
+        }
+        maven {
+            name = 'pathplannerlib'
+            url = 'https://3015rangerrobotics.github.io/pathplannerlib/repo'
+        }
+        mavenCentral()
+    }
+
+    // WPILib, PathPlannerLib and the command frameworks are compile-only: the robot project
+    // provides them (WPILib itself and its vendordeps), so they are not bundled in these jars.
+    dependencies {
+        compileOnly "org.wpilib.wpilibj:wpilibj-java:${wpilibVersion}"
+        compileOnly "org.wpilib.wpimath:wpimath-java:${wpilibVersion}"
+        compileOnly "org.wpilib.wpiutil:wpiutil-java:${wpilibVersion}"
+        compileOnly "org.wpilib.wpiunits:wpiunits-java:${wpilibVersion}"
+        compileOnly "org.wpilib.ntcore:ntcore-java:${wpilibVersion}"
+        compileOnly "org.wpilib.hal:hal-java:${wpilibVersion}"
+        compileOnly "org.wpilib.datalog:datalog-java:${wpilibVersion}"
+        compileOnly "org.wpilib.telemetry:telemetry-java:${wpilibVersion}"
+        compileOnly "org.wpilib.tunables:tunables-java:${wpilibVersion}"
+        compileOnly "org.wpilib:annotations-java:${wpilibVersion}"
+        compileOnly "com.pathplanner.lib:PathplannerLib-java:${pathplannerlibVersion}"
+    }
+
+    // Put the source in the same jar as the classes.
+    jar {
+        from(sourceSets.main.allJava)
+        manifest {
+            attributes(
+                'Implementation-Title': "pathplannerext-${project.name}",
+                'Implementation-Version': libraryVersion)
+        }
+    }
+
+    // gradlew publish: writes this part to the maven repository in build/site/repo. The POMs list
+    // only core (cmd2 / cmd3 depend on it); the compile-only libraries are not in them, so the
+    // robot project's own WPILib and vendordep versions are always the ones used.
+    publishing {
+        publications {
+            maven(MavenPublication) {
+                from components.java
+                artifactId = "pathplannerext-${project.name}"
+                pom {
+                    name = "pathplannerext-${project.name}"
+                    description = 'Position-based PathPlanner path follower for FRC'
+                    url = 'https://github.com/Paradox2102/PathPlannerExtension'
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/licenses/MIT'
+                        }
+                    }
+                }
+            }
+        }
+        repositories {
+            maven {
+                name = 'site'
+                url = new File(siteDir, 'repo')
+            }
+        }
+    }
+}
+
+project(':cmd2') {
+    dependencies {
+        api project(':core')
+        compileOnly "org.wpilib.commandsv2:commandsv2-java:${wpilibVersion}"
+    }
+}
+
+project(':cmd3') {
+    dependencies {
+        api project(':core')
+        compileOnly "org.wpilib:commandsv3-java:${wpilibVersion}"
+    }
+}
+
+// The vendordep files. 'part' is cmd2 or cmd3; mavenUrl is where the maven repository is.
+def vendordepJson = { String part, String mavenUrl, boolean online ->
+    String uuid
+    Map commands
+    if (part == 'cmd3') {
+        uuid = '43f60c1f-5e91-4284-8f17-071174daa2ba'
+        commands = [uuid: '4decdc05-a056-46cf-9561-39449bbb0130',
+                    errorMessage: 'PathPlannerExt-cmd3 requires the Commands v3 vendordep.',
+                    offlineFileName: 'CommandsV3.json']
+    } else {
+        uuid = '650ef5c6-e53a-4f74-96f4-d471dde31d06'
+        commands = [uuid: '111e20f7-815e-48f8-9dd6-e675ce75b266',
+                    errorMessage: 'PathPlannerExt-cmd2 requires the Commands v2 vendordep.',
+                    offlineFileName: 'CommandsV2.json']
+    }
+    Map json = [
+        fileName: "PathPlannerExt-${part}.json",
+        name: "PathPlannerExt-${part}",
+        version: libraryVersion,
+        uuid: uuid,
+        wpilibYear: wpilibYear,
+        mavenUrls: [mavenUrl],
+        jsonUrl: online ? "${siteUrl}/PathPlannerExt-${part}.json" : '',
+        requires: [
+            [uuid: '1b42324f-17c6-4875-8e77-1c312bc8c786',
+             errorMessage: 'PathPlannerExt requires the PathplannerLib vendordep.',
+             offlineFileName: 'PathplannerLibSystemCoreAlpha.json',
+             onlineUrl: 'https://3015rangerrobotics.github.io/pathplannerlib/PathplannerLibSystemCoreAlpha.json'],
+            commands
+        ],
+        javaDependencies: [
+            [groupId: 'org.team2102', artifactId: 'pathplannerext-core', version: libraryVersion],
+            [groupId: 'org.team2102', artifactId: "pathplannerext-${part}", version: libraryVersion]
+        ],
+        jniDependencies: [],
+        cppDependencies: []
+    ]
+    return JsonOutput.prettyPrint(JsonOutput.toJson(json)).replaceAll(/\[\s+\]/, '[]') + '\n'
+}
+
+tasks.register('vendordeps') {
+    description = 'Writes the vendordep json files (online and local test versions).'
+    doLast {
+        String localRepo = new File(siteDir, 'repo').toURI().toString()
+        siteDir.mkdirs()
+        localVendordepDir.mkdirs()
+        for (String part : ['cmd2', 'cmd3']) {
+            new File(siteDir, "PathPlannerExt-${part}.json").text = vendordepJson(part, "${siteUrl}/repo", true)
+            new File(localVendordepDir, "PathPlannerExt-${part}.json").text = vendordepJson(part, localRepo, false)
+        }
+    }
+}
+
+// gradlew publish also writes the vendordep files; gradlew clean also clears build/site.
+tasks.register('publish') {
+    dependsOn 'vendordeps'
+}
+tasks.register('clean', Delete) {
+    delete 'build'
+}
