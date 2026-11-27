@@ -3,6 +3,7 @@ package frc.robot.opmodes;
 import frc.robot.Robot;
 
 import org.wpilib.opmode.Autonomous;
+import org.team2102.pathplannerext.AutoConfig;
 import org.team2102.pathplannerext.PathPlannerAutoOpMode;
 
 /**

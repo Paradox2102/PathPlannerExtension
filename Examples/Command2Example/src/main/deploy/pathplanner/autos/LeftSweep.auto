@@ -9,12 +9,6 @@
           "data": {
             "pathName": "LeftSweep1"
           }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "LeftSweep2"
-          }
         }
       ]
     }

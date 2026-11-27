@@ -22,7 +22,6 @@ import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.CtreSwerveDrive;
 
-import org.team2102.pathplannerext.AutoConfig;
 import org.team2102.pathplannerext.HolonomicDrive;
 import org.team2102.pathplannerext.NamedCommandArgs;
 import org.team2102.pathplannerext.PositionAutoBuilder;

@@ -26,13 +26,13 @@ import java.util.function.UnaryOperator;
  * AutoConfig.defaults()
  *     .withFollower(f -> f.withEndZoneDistance(0.08))                     // every path in the auto
  *     .withPathOverride("ToSpeaker", f -> f.withPositionTolerance(0.02))  // just this path
- *     .withLogging(false);
+ *     .withLogging(true);
  * }</pre>
  * Path names are the .path file names in deploy/pathplanner/paths (without extension).
  */
 public final class AutoConfig {
     private static final AutoConfig kBuiltIn =
-        new AutoConfig(PositionPathFollower.Config.builtIn(), Map.of(), true);
+        new AutoConfig(PositionPathFollower.Config.builtIn(), Map.of(), false);
 
     private static volatile AutoConfig s_defaults = kBuiltIn;
 

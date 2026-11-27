@@ -114,15 +114,10 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
-      "name": "Bump(0.5, 0)",
-      "waypointRelativePos": 1.4243176178659986,
+      "name": "GotHere",
+      "waypointRelativePos": 1.498987170830526,
       "endWaypointRelativePos": null,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "Bump(0.5, 0)"
-        }
-      }
+      "command": null
     }
   ],
   "globalConstraints": {

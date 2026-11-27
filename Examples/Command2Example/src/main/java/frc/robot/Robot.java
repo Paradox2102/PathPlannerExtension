@@ -9,7 +9,7 @@ import com.ctre.phoenix6.HootAutoReplay;
 // import org.wpilib.math.util.Units;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.command2.CommandScheduler;
-
+import org.team2102.pathplannerext.AutoConfig;
 import org.team2102.pathplannerext.sim.SimAlliance;
 
 /**
@@ -31,6 +31,8 @@ public class Robot extends OpModeRobot {
     private final SimAlliance m_simAlliance = new SimAlliance(true);
 
     public Robot() {
+        AutoConfig.setDefaults(AutoConfig.defaults().withLogging(true)); // Turn on path logging
+                
         m_robotContainer = new RobotContainer();
     }
 
