@@ -1,7 +1,7 @@
 {
     "fileName": "PathPlannerExt-cmd3.json",
     "name": "PathPlannerExt-cmd3",
-    "version": "2027.0.1-alpha",
+    "version": "2027.0.2-alpha",
     "uuid": "43f60c1f-5e91-4284-8f17-071174daa2ba",
     "wpilibYear": "2027_alpha7",
     "mavenUrls": [
@@ -25,12 +25,12 @@
         {
             "groupId": "org.team2102",
             "artifactId": "pathplannerext-core",
-            "version": "2027.0.1-alpha"
+            "version": "2027.0.2-alpha"
         },
         {
             "groupId": "org.team2102",
             "artifactId": "pathplannerext-cmd3",
-            "version": "2027.0.1-alpha"
+            "version": "2027.0.2-alpha"
         }
     ],
     "jniDependencies": [],

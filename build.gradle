@@ -30,7 +30,7 @@ import org.gradle.internal.os.OperatingSystem
  */
 
 // Versions: change these when upgrading.
-def libraryVersion = '2027.0.1-alpha'
+def libraryVersion = '2027.0.2-alpha'
 def wpilibVersion = '2027.0.0-alpha-8'
 def pathplannerlibVersion = '2027.0.0-alpha-4.1'
 // The WPILib install folder whose maven repository holds wpilibVersion (alpha-8 was installed

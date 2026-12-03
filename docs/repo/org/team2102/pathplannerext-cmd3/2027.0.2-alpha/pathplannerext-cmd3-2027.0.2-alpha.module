@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.team2102",
+    "module": "pathplannerext-cmd3",
+    "version": "2027.0.2-alpha",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.team2102",
+          "module": "pathplannerext-core",
+          "version": {
+            "requires": "2027.0.2-alpha"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pathplannerext-cmd3-2027.0.2-alpha.jar",
+          "url": "pathplannerext-cmd3-2027.0.2-alpha.jar",
+          "size": 31597,
+          "sha512": "5592a583139c06d44e65aa9589a105f53210e7e0f1ddeed7a3cab702f0aa6dd7be40dd1736873d6ec98e958976425b61a693cac3f7f5b7ab7e1d36129612acbc",
+          "sha256": "390ea248f90efdea63f4de5f8a3b9d8badaabfe516ccc9ce1a6bcf625e9e7214",
+          "sha1": "b2111d1459e782f504b5577f187bbaa61cff51bc",
+          "md5": "c399c4f3560d1b4af7e71d01a476cfbd"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.team2102",
+          "module": "pathplannerext-core",
+          "version": {
+            "requires": "2027.0.2-alpha"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pathplannerext-cmd3-2027.0.2-alpha.jar",
+          "url": "pathplannerext-cmd3-2027.0.2-alpha.jar",
+          "size": 31597,
+          "sha512": "5592a583139c06d44e65aa9589a105f53210e7e0f1ddeed7a3cab702f0aa6dd7be40dd1736873d6ec98e958976425b61a693cac3f7f5b7ab7e1d36129612acbc",
+          "sha256": "390ea248f90efdea63f4de5f8a3b9d8badaabfe516ccc9ce1a6bcf625e9e7214",
+          "sha1": "b2111d1459e782f504b5577f187bbaa61cff51bc",
+          "md5": "c399c4f3560d1b4af7e71d01a476cfbd"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pathplannerext-cmd3-2027.0.2-alpha-sources.jar",
+          "url": "pathplannerext-cmd3-2027.0.2-alpha-sources.jar",
+          "size": 12938,
+          "sha512": "f9e491ebc55cecb3e4c271f2707c90b6e97250ade34b29fbde83f104660111d6eb75094de9edee590a2459b4b6c020e3f60ad04aa89c83d1c6e8bf3ff6a37e40",
+          "sha256": "4493f30300195f222a963ee830f3944ff2878239a88e45bbc041ad4c0495e961",
+          "sha1": "d218a3a25ff42a385cd801a232b458f5787c21ed",
+          "md5": "6635ef8d6a0e969a58303e2a43e57e88"
+        }
+      ]
+    }
+  ]
+}

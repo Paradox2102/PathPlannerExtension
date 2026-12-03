@@ -3,11 +3,11 @@
   <groupId>org.team2102</groupId>
   <artifactId>pathplannerext-core</artifactId>
   <versioning>
-    <latest>2027.0.1-alpha</latest>
-    <release>2027.0.1-alpha</release>
+    <latest>2027.0.2-alpha</latest>
+    <release>2027.0.2-alpha</release>
     <versions>
-      <version>2027.0.1-alpha</version>
+      <version>2027.0.2-alpha</version>
     </versions>
-    <lastUpdated>20261118175505</lastUpdated>
+    <lastUpdated>20261203223425</lastUpdated>
   </versioning>
 </metadata>
